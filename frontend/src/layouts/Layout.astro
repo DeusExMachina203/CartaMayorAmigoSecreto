@@ -10,7 +10,7 @@ const enlaces = [
   { href: "/participantes", texto: "Participantes", activo: (p: string) => p.startsWith("/participantes") },
   { href: "/mi-lista", texto: "Mi lista", activo: (p: string) => p.startsWith("/mi-lista") },
   { href: "/mi-amigo", texto: "Mi amigo", activo: (p: string) => p.startsWith("/mi-amigo") },
-  { href: "/ingresar", texto: "Iniciar sesión", activo: (p: string) => p.startsWith("/ingresar") },
+  { href: "/ingresar", texto: "Iniciar sesión", activo: (p: string) => p.startsWith("/ingresar"), id: "enlace-ingresar" },
 ];
 ---
 
@@ -48,7 +48,7 @@ const enlaces = [
       <nav id="menu-nav">
         {
           enlaces.map((e) => (
-            <a href={e.href} class:list={{ activo: e.activo(ruta) }}>
+            <a href={e.href} class:list={{ activo: e.activo(ruta) }} id={e.id}>
               {e.texto}
             </a>
           ))
@@ -421,6 +421,14 @@ const enlaces = [
           btnMenu?.setAttribute("aria-expanded", "false");
         })
       );
+
+      // Con sesión activa: fuera "Iniciar sesión" (la entrada de estado va en el menú)
+      import { quienSoy } from "../lib/api.js";
+      quienSoy()
+        .then((yo) => {
+          if (yo) document.getElementById("enlace-ingresar")?.classList.add("oculto");
+        })
+        .catch(() => {});
     </script>
   </body>
 </html>

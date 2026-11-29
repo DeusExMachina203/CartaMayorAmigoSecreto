@@ -187,10 +187,21 @@ import Layout from "../layouts/Layout.astro";
     // Si ya reveló, resultado directo; si no, el botón de la ruleta.
     // El sorteo se crea solo con el primer clic (el backend lo maneja).
     if (revelado) {
-      mostrar(revelado, config, false);
+      mostrar(revelado, config);
     } else {
       $("por-sortear").classList.remove("oculto");
     }
+  }
+
+  /* Resultado directo (revisitas): nombre, presupuesto y lista, sin animación */
+  function mostrar(amigo, config) {
+    $("nombre-amigo").textContent = amigo.name;
+    $("ayuda-presupuesto").textContent =
+      (config.presupuesto != null ? `Presupuesto sugerido: S/ ${config.presupuesto}` : "") +
+      (config.event_date ? ` · Intercambio: ${config.event_date}` : "");
+    pintarLista(amigo.wishlist);
+    $("lista-bloque").classList.remove("oculto");
+    $("contenido").classList.remove("oculto");
   }
 
   /* ---------- Paso 1: "Realizar mi sorteo" -> la ruleta aparece creciendo ---------- */
@@ -218,8 +229,7 @@ import Layout from "../layouts/Layout.astro";
     }
   });
 
-  /* ---------- Paso 2: construir la ruleta con todos los nombres en círculo ---------- */
-  function construirRuleta(ganador: string) {
+  /* ---------- Paso 2: construir la ruleta con todos los nombres en círculo ---------- */  function construirRuleta(ganador: string) {
     const rueda = $("rueda");
     rueda.innerHTML = "";
     const N = nombresPool.length;
