@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout titulo="Participantes">
+  <div class="contenedor-participantes">
   <p class="paso">Carta Mayor</p>
   <h1 style="margin-top:0.2rem;">Participantes 🎄</h1>
 
@@ -24,7 +25,16 @@ import Layout from "../layouts/Layout.astro";
   <h2>¿Quién viene?</h2>
   <div id="lista" class="tarjeta" style="display:grid; gap:0.5rem;"></div>
   <p id="aviso" class="aviso" role="alert"></p>
+  </div>
 </Layout>
+
+<style>
+  /* Contenedores más angostos y centrados: se ve más ordenado */
+  .contenedor-participantes {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+</style>
 
 <script>
   import { api } from "../lib/api.js";
