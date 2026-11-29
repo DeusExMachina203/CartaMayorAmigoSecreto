@@ -3,10 +3,11 @@
 import secrets
 
 from fastapi import APIRouter, Depends
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Player, Setting
+from ..models import Assignment, Player, Setting
 from ..schemas import ParticipantOut, SettingsOut
 
 router = APIRouter(prefix="/api/participantes", tags=["participants"])
@@ -49,12 +50,23 @@ def listar(db: Session = Depends(get_db)):
     ]
 
 
-@router.get("/config", response_model=SettingsOut)
-def config(db: Session = Depends(get_db)):
-    """Presupuesto y fecha visibles para todos."""
-    s = get_settings(db)
+def armar_config(db: Session, s: Setting) -> SettingsOut:
+    """Config con los conteos de la ruleta: cuántos ya vieron su amigo."""
+    total = db.query(func.count(Player.id)).scalar() or 0
+    revelados = (
+        db.query(func.count(Assignment.id)).filter(Assignment.revealed_at.is_not(None)).scalar() or 0
+    )
     return SettingsOut(
         presupuesto=s.presupuesto,
         event_date=s.event_date,
         draw_done=s.draw_done,
+        revelados=revelados,
+        total=total,
     )
+
+
+@router.get("/config", response_model=SettingsOut)
+def config(db: Session = Depends(get_db)):
+    """Presupuesto, fecha y estado del sorteo, visibles para todos."""
+    s = get_settings(db)
+    return armar_config(db, s)

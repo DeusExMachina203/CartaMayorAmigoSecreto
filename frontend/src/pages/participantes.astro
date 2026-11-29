@@ -31,6 +31,12 @@ import Layout from "../layouts/Layout.astro";
 
   const $ = (id) => document.getElementById(id);
 
+  function estadoSorteo(config) {
+    if (config.total === 0 || config.revelados === 0) return "Nadie tiene amigo secreto";
+    if (config.revelados >= config.total) return "¡Todos tienen amigos secretos! 🎉";
+    return `Faltan sortear nombres para algunos (${config.revelados} de ${config.total} ya saben)`;
+  }
+
   try {
     const [participantes, config] = await Promise.all([
       api("/api/participantes"),
@@ -50,7 +56,8 @@ import Layout from "../layouts/Layout.astro";
       $("fecha").textContent = "Por definir";
     }
 
-    $("estado-sorteo").textContent = config.draw_done ? "¡Hecho! 🎉" : "Pendiente";
+    const estado = estadoSorteo(config);
+    $("estado-sorteo").textContent = estado;
 
     const lista = $("lista");
     for (const p of participantes) {

@@ -74,6 +74,9 @@ class SettingsOut(BaseModel):
     presupuesto: float | None
     event_date: str
     draw_done: bool
+    # Cuántos ya vieron su amigo secreto, de cuántos participantes hay
+    revelados: int
+    total: int
 
 
 class AdminSettingsOut(SettingsOut):

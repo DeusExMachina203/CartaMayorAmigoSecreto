@@ -29,7 +29,12 @@ from ..security import (
     require_admin,
     set_admin_cookie,
 )
-from .participants import generar_codigo_invitacion, get_settings
+from .participants import armar_config, generar_codigo_invitacion, get_settings
+
+
+def construir_salida(s, db):
+    base = armar_config(db, s)
+    return {**base.model_dump(), "invite_code": s.invite_code}
 
 # --- Login (sin cookie previa) ---
 
@@ -124,12 +129,7 @@ def enviar_codigo(
 @router.get("/config", response_model=AdminSettingsOut)
 def ver_config(db: Session = Depends(get_db)):
     s = get_settings(db)
-    return AdminSettingsOut(
-        presupuesto=s.presupuesto,
-        event_date=s.event_date,
-        draw_done=s.draw_done,
-        invite_code=s.invite_code,
-    )
+    return construir_salida(s, db)
 
 
 @router.put("/config", response_model=AdminSettingsOut)
@@ -139,12 +139,7 @@ def editar_config(datos: SettingsIn, db: Session = Depends(get_db)):
     s.event_date = datos.event_date
     db.commit()
     db.refresh(s)
-    return AdminSettingsOut(
-        presupuesto=s.presupuesto,
-        event_date=s.event_date,
-        draw_done=s.draw_done,
-        invite_code=s.invite_code,
-    )
+    return construir_salida(s, db)
 
 
 @router.post("/config/invitacion", response_model=AdminSettingsOut)
@@ -154,12 +149,7 @@ def regenerar_invitacion(db: Session = Depends(get_db)):
     s.invite_code = generar_codigo_invitacion()
     db.commit()
     db.refresh(s)
-    return AdminSettingsOut(
-        presupuesto=s.presupuesto,
-        event_date=s.event_date,
-        draw_done=s.draw_done,
-        invite_code=s.invite_code,
-    )
+    return construir_salida(s, db)
 
 
 @router.post("/sorteo", response_model=DrawResultOut)

@@ -121,9 +121,11 @@ import Layout from "../layouts/Layout.astro";
     $("presu").value = cfg.presupuesto ?? "";
     $("fdate").value = cfg.event_date || "";
     $("enlace-invitacion").value = `${location.origin}/ingresar?inv=${cfg.invite_code}`;
-    $("estado-sorteo").textContent = cfg.draw_done
-      ? "El sorteo ya se realizó 🎉"
-      : "Aún no se ha realizado";
+    let texto;
+    if (cfg.total === 0 || cfg.revelados === 0) texto = "Nadie tiene amigo secreto";
+    else if (cfg.revelados >= cfg.total) texto = `¡Todos tienen amigos secretos! 🎉 (${cfg.total})`;
+    else texto = `Faltan sortear nombres para algunos (${cfg.revelados} de ${cfg.total} ya saben)`;
+    $("estado-sorteo").textContent = texto;
     $("btn-sorteo").disabled = cfg.draw_done;
     $("btn-deshacer").classList.toggle("oculto", !cfg.draw_done);
   }
