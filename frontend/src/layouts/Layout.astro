@@ -182,15 +182,25 @@ const enlaces = [
         letter-spacing: 0.05em;
       }
       .cerrar-sesion {
-        color: rgb(255 255 255 / 0.6);
+        color: #eef0e6;
         font-size: 0.72rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        text-decoration: underline;
-        text-underline-offset: 3px;
+        text-decoration: none;
+        border: 1.5px solid rgb(255 255 255 / 0.4);
+        border-radius: 999px;
+        padding: 0.45rem 1.2rem;
+        margin-top: 0.25rem;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
       }
       .cerrar-sesion:hover {
+        background: rgb(255 255 255 / 0.14);
         color: #fff;
+        border-color: rgb(255 255 255 / 0.75);
+      }
+      .cerrar-sesion:active {
+        transform: scale(0.96);
       }
       .sidebar .bola-sidebar {
         width: 74px;
