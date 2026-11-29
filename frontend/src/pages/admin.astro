@@ -32,13 +32,9 @@ import Layout from "../layouts/Layout.astro";
     <section class="tarjeta" style="margin-top:1rem;">
       <h2 style="margin-top:0;">Configuración del evento</h2>
       <form id="form-config" style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <div style="flex:1; min-width:120px;">
-          <label for="bmin">Presupuesto mín. (S/)</label>
-          <input id="bmin" type="number" min="0" step="0.5" />
-        </div>
-        <div style="flex:1; min-width:120px;">
-          <label for="bmax">Presupuesto máx. (S/)</label>
-          <input id="bmax" type="number" min="0" step="0.5" />
+        <div style="flex:1; min-width:140px;">
+          <label for="presu">Presupuesto (S/)</label>
+          <input id="presu" type="number" min="0" step="0.5" />
         </div>
         <div style="flex:1; min-width:140px;">
           <label for="fdate">Fecha del intercambio</label>
@@ -122,8 +118,7 @@ import Layout from "../layouts/Layout.astro";
   // Configuración
   async function cargarConfig() {
     const cfg = await api("/api/admin/config");
-    $("bmin").value = cfg.budget_min ?? "";
-    $("bmax").value = cfg.budget_max ?? "";
+    $("presu").value = cfg.presupuesto ?? "";
     $("fdate").value = cfg.event_date || "";
     $("enlace-invitacion").value = `${location.origin}/ingresar?inv=${cfg.invite_code}`;
     $("estado-sorteo").textContent = cfg.draw_done
@@ -155,8 +150,7 @@ import Layout from "../layouts/Layout.astro";
       await api("/api/admin/config", {
         method: "PUT",
         body: {
-          budget_min: $("bmin").value === "" ? null : Number($("bmin").value),
-          budget_max: $("bmax").value === "" ? null : Number($("bmax").value),
+          presupuesto: $("presu").value === "" ? null : Number($("presu").value),
           event_date: $("fdate").value,
         },
       });

@@ -97,8 +97,8 @@ class Setting(Base):
     id: Mapped[int] = mapped_column(primary_key=True)  # siempre 1
     # Código de invitación para registrarse (viaja en el enlace que comparte el admin)
     invite_code: Mapped[str] = mapped_column(String(50), default="")
-    budget_min: Mapped[float | None] = mapped_column(default=None)
-    budget_max: Mapped[float | None] = mapped_column(default=None)
+    # Presupuesto de referencia del regalo (un solo valor, en soles)
+    presupuesto: Mapped[float | None] = mapped_column(default=None)
     # Fecha límite para unirse / fecha del intercambio
     event_date: Mapped[str] = mapped_column(String(10), default="")  # ISO: YYYY-MM-DD
     draw_done: Mapped[bool] = mapped_column(Boolean, default=False)

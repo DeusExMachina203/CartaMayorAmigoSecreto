@@ -47,6 +47,7 @@ def sortear(db: Session = Depends(get_db), player: Player = Depends(get_current_
             s.draw_done = True
             s.draw_done_at = utcnow()
             db.commit()
+            assignment = get_assignment(db, player.id)
         elif assignment is None:
             # Llegó tarde: colarse en el sorteo sin romper nada
             candidatos = (

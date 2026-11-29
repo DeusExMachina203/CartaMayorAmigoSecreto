@@ -71,8 +71,7 @@ class ParticipantOut(BaseModel):
 
 
 class SettingsOut(BaseModel):
-    budget_min: float | None
-    budget_max: float | None
+    presupuesto: float | None
     event_date: str
     draw_done: bool
 
@@ -115,8 +114,7 @@ class PlayerOut(PlayerIn):
 
 
 class SettingsIn(BaseModel):
-    budget_min: float | None = Field(default=None, ge=0)
-    budget_max: float | None = Field(default=None, ge=0)
+    presupuesto: float | None = Field(default=None, ge=0)
     event_date: str = ""
 
 

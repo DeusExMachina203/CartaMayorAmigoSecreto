@@ -116,13 +116,10 @@ def main():
         print("== Regeneración de invitación OK ==")
 
         # ---- Config ----
-        r = c.put(
-            "/api/admin/config", json={"budget_min": 20, "budget_max": 50, "event_date": "2026-12-19"}
-        )
+        r = c.put("/api/admin/config", json={"presupuesto": 50, "event_date": "2026-12-19"})
         assert r.status_code == 200, r.text
-        r = c.put("/api/admin/config", json={"budget_min": 90, "budget_max": 50, "event_date": ""})
-        assert r.status_code == 422, "presupuesto invertido debió dar 422"
-        print("== Config OK (S/ 20 - S/ 50, 2026-12-19) ==")
+        assert r.json()["presupuesto"] == 50, r.text
+        print("== Config OK (S/ 50, 2026-12-19) ==")
 
         # ---- Login de Diana con código ----
         diana = pedir_y_verificar(c, "diana@example.com")
@@ -242,7 +239,7 @@ def main():
         part = c.get("/api/participantes").json()
         assert len(part) >= 3 and all("email" not in p for p in part), part
         cfg = c.get("/api/participantes/config").json()
-        assert cfg["budget_max"] == 50 and cfg["draw_done"] is True, cfg
+        assert cfg["presupuesto"] == 50 and cfg["draw_done"] is True, cfg
         print("== Participantes públicos sin correos; config pública OK ==")
 
         # ---- Deshacer y rehacer (requiere ser admin de nuevo) ----

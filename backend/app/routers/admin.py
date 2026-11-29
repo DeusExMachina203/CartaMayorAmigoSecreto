@@ -125,8 +125,7 @@ def enviar_codigo(
 def ver_config(db: Session = Depends(get_db)):
     s = get_settings(db)
     return AdminSettingsOut(
-        budget_min=s.budget_min,
-        budget_max=s.budget_max,
+        presupuesto=s.presupuesto,
         event_date=s.event_date,
         draw_done=s.draw_done,
         invite_code=s.invite_code,
@@ -135,18 +134,13 @@ def ver_config(db: Session = Depends(get_db)):
 
 @router.put("/config", response_model=AdminSettingsOut)
 def editar_config(datos: SettingsIn, db: Session = Depends(get_db)):
-    if datos.budget_min is not None and datos.budget_max is not None:
-        if datos.budget_min > datos.budget_max:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "El mínimo excede el máximo")
     s = get_settings(db)
-    s.budget_min = datos.budget_min
-    s.budget_max = datos.budget_max
+    s.presupuesto = datos.presupuesto
     s.event_date = datos.event_date
     db.commit()
     db.refresh(s)
     return AdminSettingsOut(
-        budget_min=s.budget_min,
-        budget_max=s.budget_max,
+        presupuesto=s.presupuesto,
         event_date=s.event_date,
         draw_done=s.draw_done,
         invite_code=s.invite_code,
@@ -161,8 +155,7 @@ def regenerar_invitacion(db: Session = Depends(get_db)):
     db.commit()
     db.refresh(s)
     return AdminSettingsOut(
-        budget_min=s.budget_min,
-        budget_max=s.budget_max,
+        presupuesto=s.presupuesto,
         event_date=s.event_date,
         draw_done=s.draw_done,
         invite_code=s.invite_code,

@@ -37,8 +37,8 @@ import Layout from "../layouts/Layout.astro";
       api("/api/participantes/config"),
     ]);
 
-    if (config.budget_min != null || config.budget_max != null) {
-      $("presupuesto").textContent = `S/ ${config.budget_min ?? 0} - S/ ${config.budget_max ?? "∞"}`;
+    if (config.presupuesto != null) {
+      $("presupuesto").textContent = `S/ ${config.presupuesto}`;
     } else {
       $("presupuesto").textContent = "Por definir";
     }

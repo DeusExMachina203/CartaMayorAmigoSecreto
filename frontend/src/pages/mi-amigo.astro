@@ -327,9 +327,8 @@ import Layout from "../layouts/Layout.astro";
     // 🎉 Confeti + lista de deseos
     lanzarConfeti();
     $("ayuda-presupuesto").textContent =
-      (config.budget_min != null || config.budget_max != null
-        ? `Presupuesto sugerido: S/ ${config.budget_min ?? 0} - S/ ${config.budget_max ?? "∞"}`
-        : "") + (config.event_date ? ` · Intercambio: ${config.event_date}` : "");
+      (config.presupuesto != null ? `Presupuesto sugerido: S/ ${config.presupuesto}` : "") +
+      (config.event_date ? ` · Intercambio: ${config.event_date}` : "");
     pintarLista(amigo.wishlist);
     $("lista-bloque").classList.remove("oculto");
     $("nombre-amigo").textContent = amigo.name;

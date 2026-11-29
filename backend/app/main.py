@@ -59,6 +59,13 @@ def startup() -> None:
             conn.execute(text("ALTER TABLE assignments ADD COLUMN revealed_at TIMESTAMP"))
     except Exception:
         pass  # ya existe
+    # Migración: presupuesto único (antes era mínimo/máximo)
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE settings ADD COLUMN presupuesto FLOAT"))
+            conn.execute(text("UPDATE settings SET presupuesto = budget_max WHERE presupuesto IS NULL"))
+    except Exception:
+        pass  # ya existe
 
 
 @app.get("/api/salud", tags=["meta"])

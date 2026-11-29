@@ -54,8 +54,7 @@ def config(db: Session = Depends(get_db)):
     """Presupuesto y fecha visibles para todos."""
     s = get_settings(db)
     return SettingsOut(
-        budget_min=s.budget_min,
-        budget_max=s.budget_max,
+        presupuesto=s.presupuesto,
         event_date=s.event_date,
         draw_done=s.draw_done,
     )
