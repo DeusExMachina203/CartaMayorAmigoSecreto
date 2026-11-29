@@ -137,6 +137,7 @@ def editar_config(datos: SettingsIn, db: Session = Depends(get_db)):
     s = get_settings(db)
     s.presupuesto = datos.presupuesto
     s.event_date = datos.event_date
+    s.sorteo_habilitado = datos.sorteo_habilitado
     db.commit()
     db.refresh(s)
     return construir_salida(s, db)

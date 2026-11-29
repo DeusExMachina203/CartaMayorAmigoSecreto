@@ -116,10 +116,10 @@ def main():
         print("== Regeneración de invitación OK ==")
 
         # ---- Config ----
-        r = c.put("/api/admin/config", json={"presupuesto": 50, "event_date": "2026-12-19"})
+        r = c.put("/api/admin/config", json={"presupuesto": 50, "event_date": "2026-12-19", "sorteo_habilitado": False})
         assert r.status_code == 200, r.text
         assert r.json()["presupuesto"] == 50, r.text
-        print("== Config OK (S/ 50, 2026-12-19) ==")
+        print("== Config OK (S/ 50, 2026-12-19, sorteo apagado) ==")
 
         # ---- Login de Diana con código ----
         diana = pedir_y_verificar(c, "diana@example.com")
@@ -178,6 +178,16 @@ def main():
         # Sin sesión de admin debe rechazar (quitamos la cookie primero)
         c.cookies.delete("admin_sesion")
         n = len(c.get("/api/participantes").json())  # total de participantes (incluye datos reales)
+
+        # Con el interruptor APAGADO, la API lo bloquea (403)
+        r = c.post("/api/sortear")
+        assert r.status_code == 403, f"sorteo con interruptor apagado debió dar 403: {r.text}"
+
+        # Ernesto lo enciende desde el panel y ya se puede sortear
+        c.post("/api/admin/login", json={"password": "admin-dev"})
+        r = c.put("/api/admin/config", json={"presupuesto": 50, "event_date": "2026-12-19", "sorteo_habilitado": True})
+        assert r.status_code == 200 and r.json()["sorteo_habilitado"] is True, r.text
+        c.cookies.delete("admin_sesion")
         r = c.get("/api/mi-amigo")
         assert r.status_code == 404, "mi-amigo antes de revelar debió dar 404"
         r = c.post("/api/sortear")

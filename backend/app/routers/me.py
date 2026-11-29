@@ -29,14 +29,29 @@ _sorteo_lock = Lock()
 def sortear(db: Session = Depends(get_db), player: Player = Depends(get_current_player)):
     """Revela a quién le regalo yo. Si el sorteo no existe aún, se crea.
 
-    Si el sorteo ya se hizo pero el participante se unió después (sin
-    asignación), se cuela al derangement: da al receptor de alguien que
-    aún no haya revelado, y esa persona pasa a regalarle a él. Así el
-    nuevo queda integrado sin afectar a quienes ya vieron su resultado.
+    Solo funciona con el interruptor del admin activado; si está apagado,
+    el mensaje depende de en qué momento del evento estemos.
     """
     with _sorteo_lock:
         s = get_settings(db)
         assignment = get_assignment(db, player.id)
+
+        if not s.sorteo_habilitado:
+            if s.draw_done and assignment is not None:
+                # Ya tiene asignación: mostrarla igual (cerrar no borra lo visto)
+                pass
+            elif s.draw_done:
+                raise HTTPException(
+                    status.HTTP_403_FORBIDDEN,
+                    "El sorteo está cerrado por ahora. "
+                    "Si no pudiste participar, habla con Ernesto. 🙏",
+                )
+            else:
+                raise HTTPException(
+                    status.HTTP_403_FORBIDDEN,
+                    "🎄 El sorteo aún no comienza: espera el aviso de Ernesto "
+                    "y mientras tanto arma tu lista de deseos.",
+                )
 
         if not s.draw_done:
             player_ids = [p.id for p in db.query(Player).all()]

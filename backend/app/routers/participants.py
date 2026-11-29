@@ -64,6 +64,7 @@ def armar_config(db: Session, s: Setting) -> SettingsOut:
         draw_done=s.draw_done,
         revelados=revelados,
         total=total,
+        sorteo_habilitado=s.sorteo_habilitado,
     )
 
 

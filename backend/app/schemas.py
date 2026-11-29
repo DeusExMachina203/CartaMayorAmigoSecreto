@@ -78,6 +78,8 @@ class SettingsOut(BaseModel):
     # Cuántos ya vieron su amigo secreto, de cuántos participantes hay
     revelados: int
     total: int
+    # ¿Está abierto el sorteo de nombres?
+    sorteo_habilitado: bool
 
 
 class AdminSettingsOut(SettingsOut):
@@ -120,6 +122,7 @@ class PlayerOut(PlayerIn):
 class SettingsIn(BaseModel):
     presupuesto: float | None = Field(default=None, ge=0)
     event_date: str = ""
+    sorteo_habilitado: bool = False
 
 
 class DrawResultOut(BaseModel):

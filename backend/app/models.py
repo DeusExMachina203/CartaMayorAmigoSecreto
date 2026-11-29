@@ -99,6 +99,8 @@ class Setting(Base):
     invite_code: Mapped[str] = mapped_column(String(50), default="")
     # Presupuesto de referencia del regalo (un solo valor, en soles)
     presupuesto: Mapped[float | None] = mapped_column(default=None)
+    # Interruptor: los participantes pueden realizar su sorteo de nombre
+    sorteo_habilitado: Mapped[bool] = mapped_column(Boolean, default=False)
     # Fecha límite para unirse / fecha del intercambio
     event_date: Mapped[str] = mapped_column(String(10), default="")  # ISO: YYYY-MM-DD
     draw_done: Mapped[bool] = mapped_column(Boolean, default=False)

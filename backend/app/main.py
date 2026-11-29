@@ -66,6 +66,12 @@ def startup() -> None:
             conn.execute(text("UPDATE settings SET presupuesto = budget_max WHERE presupuesto IS NULL"))
     except Exception:
         pass  # ya existe
+    # Migración: interruptor del sorteo de nombres
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE settings ADD COLUMN sorteo_habilitado INTEGER NOT NULL DEFAULT 0"))
+    except Exception:
+        pass  # ya existe
 
 
 @app.get("/api/salud", tags=["meta"])

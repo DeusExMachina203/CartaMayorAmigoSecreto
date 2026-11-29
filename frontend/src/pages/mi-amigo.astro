@@ -8,14 +8,11 @@ import Layout from "../layouts/Layout.astro";
   <p class="paso">Solo para tus ojos 🤫</p>
   <h1 style="margin-top:0.2rem;">Tu amigo secreto</h1>
 
-  <!-- Aún no se ha hecho ningún sorteo -->
+  <!-- Aún no está disponible / está cerrado el sorteo -->
   <div id="sin-sorteo" class="tarjeta oculto" style="text-align:center; margin-top:1rem;">
-    <p style="font-size:2.5rem; margin:0.5rem 0;">🎅</p>
-    <p style="font-weight:700; font-size:1.15rem; margin:0;">El sorteo aún no se ha realizado</p>
-    <p style="color:var(--gris); margin:0.4rem 0 0;">
-      Vuelve cuando Ernesto lo anuncie. Mientras tanto,
-      <a href="/mi-lista">mejora tu lista de deseos</a>. 😉
-    </p>
+    <p style="font-size:2.5rem; margin:0.5rem 0;" id="sin-sorteo-icono">🎅</p>
+    <p style="font-weight:700; font-size:1.15rem; margin:0;" id="sin-sorteo-titulo"></p>
+    <p style="color:var(--gris); margin:0.4rem 0 0;" id="sin-sorteo-texto"></p>
   </div>
 
   <!-- Turno de tocar el botón -->
@@ -289,10 +286,24 @@ import Layout from "../layouts/Layout.astro";
       return;
     }
 
-    // Si ya reveló, resultado directo; si no, el botón de la ruleta.
-    // El sorteo se crea solo con el primer clic (el backend lo maneja).
+    // Si ya reveló, resultado directo; si no, la ruleta (si Ernesto la abrió).
     if (revelado) {
       mostrar(revelado, config);
+    } else if (!config.sorteo_habilitado) {
+      // Mensajes según el momento del evento
+      const icono = $("sin-sorteo-icono");
+      if (config.revelados > 0) {
+        icono.textContent = "🔒";
+        $("sin-sorteo-titulo").textContent = "El sorteo está cerrado por ahora";
+        $("sin-sorteo-texto").innerHTML =
+          'Si no pudiste participar, habla con Ernesto. 🙏 Mientras tanto, <a href="/mi-lista">mejora tu lista de deseos</a>.';
+      } else {
+        icono.textContent = "🎄";
+        $("sin-sorteo-titulo").textContent = "El sorteo aún no comienza";
+        $("sin-sorteo-texto").innerHTML =
+          'Ernesto abrirá el sorteo pronto — ¡espera su aviso! Mientras tanto, <a href="/mi-lista">arma tu lista de deseos</a>. 😉';
+      }
+      $("sin-sorteo").classList.remove("oculto");
     } else {
       $("por-sortear").classList.remove("oculto");
     }
