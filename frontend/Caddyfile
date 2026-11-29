@@ -1,0 +1,35 @@
+cartamayor.empresajaj.lol {
+	# Frontend estático (build de Astro)
+	root * /srv/frontend
+
+	# API y health-checks van al backend
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /health {
+		reverse_proxy backend:8000
+	}
+	handle /v1/* {
+		reverse_proxy backend:8000
+	}
+
+	# El resto: archivos estáticos de Astro
+	handle {
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+
+	# Compresión y caché de assets
+	encode zstd gzip
+	@static path /img/* /_astro/*
+	header Cache-Control "public, max-age=604800"
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+	}
+
+	log {
+		output file /data/caddy.log
+	}
+}

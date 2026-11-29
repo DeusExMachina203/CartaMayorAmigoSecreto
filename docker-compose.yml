@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    volumes:
+      - datos-backend:/app/data
+    env_file: ./backend/.env
+    environment:
+      # Dentro de la red de Docker la BD vive en el volumen
+      DATABASE_URL: sqlite:////app/data/app.db
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      - backend
+
+volumes:
+  datos-backend:
