@@ -209,6 +209,15 @@ import Layout from "../layouts/Layout.astro";
 
 <script>
   import { api, quienSoy } from "../lib/api.js";
+  import { instalarModalRegalo, abrirModalRegalo, textoTarjeta } from "../lib/modal-regalo.js";
+
+  instalarModalRegalo();
+  document.addEventListener("ampliar-imagen", (e) => abrirLightbox(e.detail));
+  import { instalarModalRegalo, abrirModalRegalo } from "../lib/modal-regalo.js";
+
+  instalarModalRegalo();
+  // La imagen del modal es clicable: abre el visor ampliado
+  document.addEventListener("ampliar-imagen", (e) => abrirLightbox(e.detail));
 
   const $ = (id) => document.getElementById(id);
 
@@ -467,10 +476,15 @@ import Layout from "../layouts/Layout.astro";
     $("items").replaceChildren(
       ...items.map((item) => {
         const art = document.createElement("article");
-        art.className = "tarjeta";
+        art.className = "tarjeta tarjeta-regalo";
         art.style.display = "flex";
         art.style.gap = "1rem";
         art.style.alignItems = "flex-start";
+        // Clic en la tarjeta completa -> modal (salvo botones/enlaces internos)
+        art.addEventListener("click", (e) => {
+          if (e.target.closest("a, button")) return;
+          abrirModalRegalo(item);
+        });
 
         const img = document.createElement("img");
         img.alt = item.name;
@@ -490,14 +504,13 @@ import Layout from "../layouts/Layout.astro";
               `<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86"><rect width="86" height="86" rx="10" fill="#f3e9d8"/><text x="43" y="55" font-size="36" text-anchor="middle">🎁</text></svg>`
             );
         };
-        img.addEventListener("click", () => abrirLightbox(img.src));
 
         const cuerpo = document.createElement("div");
         cuerpo.style.flex = "1";
         cuerpo.innerHTML = `
-          <strong>${item.name}</strong>
+          <strong>${textoTarjeta.nombre(item.name)}</strong>
           ${item.price_hint ? `<span style="color:var(--verde); font-weight:700;"> · ${item.price_hint}</span>` : ""}
-          ${item.notes ? `<p style="margin:0.3rem 0 0; color:var(--gris); font-size:0.95rem;">${item.notes}</p>` : ""}
+          ${item.notes ? `<p style="margin:0.3rem 0 0; color:var(--gris); font-size:0.95rem;">${textoTarjeta.notas(item.notes)}</p>` : ""}
           ${
             item.amazon_url
               ? `<a href="${item.amazon_url}" target="_blank" rel="noopener noreferrer" style="font-size:0.9rem;">Ver en tienda ↗</a>`
