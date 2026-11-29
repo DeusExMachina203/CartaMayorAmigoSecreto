@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout titulo="Mi amigo secreto">
   <div class="contenedor-ajustado">
+  <div class="columna-pagina">
   <p class="paso">Solo para tus ojos 🤫</p>
   <h1 style="margin-top:0.2rem;">Tu amigo secreto</h1>
 
@@ -63,6 +64,10 @@ import Layout from "../layouts/Layout.astro";
 
   <p id="aviso" class="aviso" role="alert"></p>
   </div>
+  <!-- Papá Noel abrazando el árbol, a ambos costados -->
+  <img src="/img/papa-arbol-2-lateral.png?v=1" alt="" class="adrian-lateral der" aria-hidden="true" onerror="this.style.display='none'" />
+  <img src="/img/papa-arbol-2-lateral.png?v=1" alt="" class="adrian-lateral izq" aria-hidden="true" onerror="this.style.display='none'" />
+  </div>
 
   <!-- Visor ampliado de imágenes (fuera del contenedor: cubre toda la pantalla) -->
   <div id="lightbox" class="lightbox oculto">
@@ -74,10 +79,51 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style is:global>
-  /* Contenedor angosto y centrado, como la página de participantes */
+  /* Contenedor angosto y centrado, como la página de participantes.
+     Con espacio para los Papá Noeles de los costados en pantallas anchas */
   .contenedor-ajustado {
     max-width: 640px;
     margin-inline: auto;
+    position: relative;
+  }
+  /* Papá Noel abrazando el árbol, a cada costado (solo pantallas anchas) */
+  .adrian-lateral {
+    position: absolute;
+    top: 45%;
+    width: 310px;
+    pointer-events: none;
+  }
+  .adrian-lateral.der {
+    right: -300px;
+  }
+  .adrian-lateral.izq {
+    left: -300px;
+    transform: scaleX(-1);
+  }
+  @media (max-width: 1400px) {
+    .adrian-lateral {
+      display: none;
+    }
+  }
+  /* Móvil: solo el derecho, centrado y de fondo, detrás del contenido */
+  @media (max-width: 860px) {
+    .adrian-lateral.der {
+      display: block;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(85vw, 400px);
+      height: auto;
+      opacity: 0.14;
+      z-index: 0;
+    }
+    .adrian-lateral.izq {
+      display: none;
+    }
+    .contenedor-ajustado {
+      position: relative;
+      z-index: 1;
+    }
   }
   /* La ruleta crece con un rebote al aparecer.
      is:global: las casillas se crean dinámicamente con JS y los estilos
