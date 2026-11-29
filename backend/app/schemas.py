@@ -65,7 +65,8 @@ class EnrichOut(BaseModel):
 class ParticipantOut(BaseModel):
     id: int
     name: str
-    confirmed: bool  # ya entró alguna vez (tiene wishlist o sesión)
+    confirmed: bool  # tiene regalos en su wishlist
+    revelado: bool  # ya hizo su sorteo y sabe a quién le regala
 
     model_config = {"from_attributes": True}
 

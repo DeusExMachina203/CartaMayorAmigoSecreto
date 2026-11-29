@@ -23,7 +23,18 @@ import Layout from "../layouts/Layout.astro";
   </section>
 
   <h2>¿Quién viene?</h2>
-  <div id="lista" class="tarjeta" style="display:grid; gap:0.5rem;"></div>
+  <div class="tarjeta" style="padding:0.4rem 0.9rem;">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Participante</th>
+          <th>Lista de deseos</th>
+          <th>Sorteo</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-body"></tbody>
+    </table>
+  </div>
   <p id="aviso" class="aviso" role="alert"></p>
   </div>
 </Layout>
@@ -33,6 +44,28 @@ import Layout from "../layouts/Layout.astro";
   .contenedor-participantes {
     max-width: 640px;
     margin-inline: auto;
+  }
+  .tabla {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tabla th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gris);
+    font-weight: 600;
+    padding: 0.65rem 0.7rem;
+    border-bottom: 2px solid var(--borde);
+  }
+  .tabla td {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.92rem;
+  }
+  .tabla tr:last-child td {
+    border-bottom: none;
   }
 </style>
 
@@ -69,17 +102,15 @@ import Layout from "../layouts/Layout.astro";
     const estado = estadoSorteo(config);
     $("estado-sorteo").textContent = estado;
 
-    const lista = $("lista");
+    const cuerpo = $("tabla-body");
     for (const p of participantes) {
-      const fila = document.createElement("div");
-      fila.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:0.35rem 0;";
-      const nombre = document.createElement("span");
-      nombre.textContent = p.name;
-      const estado = document.createElement("span");
-      estado.textContent = p.confirmed ? "✅ lista lista" : "⏳ preparando la suya";
-      estado.style.cssText = "font-size:0.85rem; color:var(--gris);";
-      fila.append(nombre, estado);
-      lista.append(fila);
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td><strong>${p.name}</strong></td>
+        <td>${p.confirmed ? "✅ lista lista" : "🕐 sin lista"}</td>
+        <td>${p.revelado ? "🎲 ya sorteó" : "⏳ por sortear"}</td>
+      `;
+      cuerpo.append(fila);
     }
     if (!participantes.length) {
       lista.textContent = "Aún no hay participantes registrados.";

@@ -40,11 +40,13 @@ def listar(db: Session = Depends(get_db)):
     o marcado por el admin). Las asignaciones nunca se exponen aquí.
     """
     players = db.query(Player).order_by(Player.name).all()
+    asignaciones = {a.giver_id: a.revealed_at is not None for a in db.query(Assignment).all()}
     return [
         ParticipantOut(
             id=p.id,
             name=p.name,
             confirmed=any(True for _ in p.wishlist),
+            revelado=asignaciones.get(p.id, False),
         )
         for p in players
     ]
