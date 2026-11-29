@@ -63,11 +63,15 @@ en SU terminal, NO mates ni inicies procesos del servidor sin preguntar
 
 ## Pendientes (siguiente trabajo, en orden)
 
-1. **Despliegue al VPS** — IP `82.165.214.172`, usuario `dex`:
-   - El usuario DEBE correr primero `ssh-copy-id -i ~/.ssh/amigo_secreto dex@82.165.214.172` (la llave privada ya existe en este equipo). Sin esa llave no hay acceso: ssh interactivo con contraseña NO es posible desde el agente.
-   - Plan: Docker Compose (Caddy para TLS + API + volumen SQLite), clonar desde GitHub, `.env` real en el VPS, dominio `ernestodeloayza.com` (o subdominio) vía Cloudflare → VPS.
-   - El frontend llama a la API con rutas relativas (`/api/...`): detrás de Caddy debe convivir mismo dominio (proxy `/api` → uvicorn).
-   - IMPORTANTE en producción: cookies `secure=True` en `backend/app/security.py` (ahora está en False para HTTP local) y cambiar `SECRET_KEY`/`ADMIN_PASSWORD`.
+1. **DESPLIEGUE: HECHO ✅ (nov 2026)** — https://cartamayor.ernestodeloayza.com
+   - VPS: 82.165.214.172 (Debian 13, usuario dex, ssh con la llave ~/.ssh/amigo_secreto; dex ya está en el grupo docker)
+   - Ruta: ~/amigo-secreto · Stack: docker compose (Caddy :80/:443 + backend uvicorn) · BD: volumen docker "datos-backend"
+   - Dominio: ernestodeloayza.com en PORKBUN (DNS directo, sin proxy) · A record: cartamayor → 82.165.214.172
+   - TLS: Let's Encrypt automático de Caddy (renueva solo)
+   - .env de producción en ~/amigo-secreto/backend/.env (SECRET_KEY y ADMIN_PASSWORD propios; token SMTP de Proton)
+   - Password del panel admin en producción: EPJ5H_9WOW7MgkBJ
+   - Para actualizar: git pull + docker compose up -d --build
+   - El VPS comparte servicios con otros proyectos (vaultwarden, overleaf, calcom, mongo) — cuidar la RAM (~900MB libres)
 2. **AliExpress**: el usuario se registrará en el programa de afiliados (portal AliExpress, requiere aprobación de perfil). Cuando dé credenciales (`AE_APP_KEY`, `AE_APP_SECRET`), añadir `aliexpress.affiliate.productdetail.get` a `enrichment.py` (devuelve título+imagen+precio por ID de producto; IDs numéricos en las URLs de AliExpress). Sin requisito de ventas, a diferencia de Amazon.
 3. **Amazon Creators API**: solo tras 10 ventas calificadas en 30 días vía enlaces de afiliado del sitio (el caso de uso del Amigo Secreto las genera naturalmente). Módulo `enrichment.py` ya está aislado para hacer el swap sin tocar el resto.
 4. Limpieza de datos de prueba (`foto*@test.com`, smoke test deja Carlos/Diana/María) cuando el usuario lo pida.
