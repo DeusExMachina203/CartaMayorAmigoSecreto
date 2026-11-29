@@ -47,9 +47,18 @@ app.include_router(admin.admin_auth)
 app.include_router(admin.router)
 
 
+@app.middleware("http")
+async def api_sin_cache(request, call_next):
+    """Las respuestas de la API nunca se cachean: el estado de la sesión
+    y de las listas debe ser siempre fresco (evita menús/vistas viejas)."""
+    response = await call_next(request)
+    if request.url.path.startswith("/api"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.on_event("startup")
-def startup() -> None:
-    # Prototipo: crea las tablas si no existen. En producción usar Alembic.
+def startup() -> None:    # Prototipo: crea las tablas si no existen. En producción usar Alembic.
     Base.metadata.create_all(engine)
     # Migración idempotente: columna revelada_at (clic individual del sorteo)
     from sqlalchemy import text

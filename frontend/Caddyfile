@@ -24,6 +24,10 @@ cartamayor.ernestodeloayza.com {
 	@static path /img/* /_astro/*
 	header Cache-Control "public, max-age=604800"
 
+	# El HTML nunca se cachea: el menú refleja la sesión real
+	@html path / /participantes /participantes/* /mi-lista /mi-lista/* /mi-amigo /mi-amigo/* /ingresar /ingresar/* /admin /admin/*
+	header @html Cache-Control "no-cache"
+
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
