@@ -53,6 +53,11 @@ const enlaces = [
             </a>
           ))
         }
+        <div id="sesion-menu" class="sesion-menu oculto">
+          <div class="avatar" id="avatar-inicial"></div>
+          <span class="saludo" id="saludo-nombre"></span>
+          <a href="#" id="cerrar-sesion" class="cerrar-sesion">Cerrar sesión</a>
+        </div>
       </nav>
 
       <img src="/img/bola.png" alt="" class="bola-sidebar" />
@@ -145,6 +150,47 @@ const enlaces = [
       .sidebar nav a.activo {
         color: #fff;
         font-weight: 600;
+      }
+
+      /* Bloque de sesión (A+B): avatar con inicial + saludo + cerrar sesión */
+      .sesion-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 1.4rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgb(255 255 255 / 0.18);
+        width: 100%;
+      }
+      .avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--marfil);
+        color: var(--verde-oscuro);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.25rem;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+      }
+      .saludo {
+        color: #eef0e6;
+        font-size: 0.88rem;
+        letter-spacing: 0.05em;
+      }
+      .cerrar-sesion {
+        color: rgb(255 255 255 / 0.6);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .cerrar-sesion:hover {
+        color: #fff;
       }
       .sidebar .bola-sidebar {
         width: 74px;
@@ -422,11 +468,24 @@ const enlaces = [
         })
       );
 
-      // Con sesión activa: fuera "Iniciar sesión" (la entrada de estado va en el menú)
-      import { quienSoy } from "../lib/api.js";
+      // Con sesión activa: fuera "Iniciar sesión" y dentro el bloque de sesión
+      import { api, quienSoy } from "../lib/api.js";
       quienSoy()
         .then((yo) => {
-          if (yo) document.getElementById("enlace-ingresar")?.classList.add("oculto");
+          if (!yo) return;
+          document.getElementById("enlace-ingresar")?.classList.add("oculto");
+          const bloque = document.getElementById("sesion-menu");
+          const inicial = yo.name.trim().charAt(0).toUpperCase();
+          document.getElementById("avatar-inicial").textContent = inicial;
+          document.getElementById("saludo-nombre").textContent = `Hola, ${yo.name.split(" ")[0]}`;
+          bloque?.classList.remove("oculto");
+          document.getElementById("cerrar-sesion")?.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+              await api("/api/auth/salir", { method: "POST" });
+            } catch {}
+            location.replace("/");
+          });
         })
         .catch(() => {});
     </script>

@@ -69,6 +69,8 @@ import Layout from "../layouts/Layout.astro";
   if (yo) {
     document.getElementById("btn-ir")?.classList.remove("oculto");
     document.getElementById("nota-invitacion")?.classList.add("oculto");
+    // Con sesión, el botón grande de arriba sobra
+    document.querySelector(".inicio-centro")?.classList.add("oculto");
   }
 </script>
 
