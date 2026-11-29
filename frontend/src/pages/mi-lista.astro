@@ -4,10 +4,16 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout titulo="Mi lista de deseos">
   <div class="contenedor-ajustado">
+  <div class="columna-lista">
   <p class="paso">Tu lista de deseos</p>
   <h1 style="margin-top:0.2rem;">Mi lista 📝</h1>
   <p id="saludo" style="color:var(--gris); margin-top:0;"></p>
   <p id="aviso" class="aviso" role="alert"></p>
+  </div>
+  <!-- Papá Noel abrazando el árbol, a ambos costados -->
+  <img src="/img/papa-arbol-lateral.png?v=1" alt="" class="adrian-lateral der" aria-hidden="true" onerror="this.style.display='none'" />
+  <img src="/img/papa-arbol-lateral.png?v=1" alt="" class="adrian-lateral izq" aria-hidden="true" onerror="this.style.display='none'" />
+  </div>
 
   <!-- Visor ampliado de imágenes -->
   <div id="lightbox" class="lightbox oculto">
@@ -130,10 +136,51 @@ import Layout from "../layouts/Layout.astro";
   .cerrar-lightbox:active {
     transform: scale(0.94);
   }
-  /* Contenedor angosto y centrado, como las demás páginas */
+  /* Contenedor angosto y centrado, como las demás páginas.
+     Con espacio para los Papá Noeles de los costados en pantallas anchas */
   .contenedor-ajustado {
     max-width: 640px;
     margin-inline: auto;
+    position: relative;
+  }
+  /* Papá Noel abrazando el árbol, a cada costado (solo pantallas anchas) */
+  .adrian-lateral {
+    position: absolute;
+    top: 45%;
+    width: 310px;
+    pointer-events: none;
+  }
+  .adrian-lateral.der {
+    right: -300px;
+  }
+  .adrian-lateral.izq {
+    left: -300px;
+    transform: scaleX(-1);
+  }
+  @media (max-width: 1400px) {
+    .adrian-lateral {
+      display: none;
+    }
+  }
+  /* Móvil: solo el derecho, centrado y de fondo, detrás del contenido */
+  @media (max-width: 860px) {
+    .adrian-lateral.der {
+      display: block;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(85vw, 400px);
+      height: auto;
+      opacity: 0.14;
+      z-index: 0;
+    }
+    .adrian-lateral.izq {
+      display: none;
+    }
+    .contenedor-ajustado {
+      position: relative;
+      z-index: 1;
+    }
   }
 </style>
 
