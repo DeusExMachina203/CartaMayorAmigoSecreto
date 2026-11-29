@@ -50,7 +50,7 @@ import Layout from "../layouts/Layout.astro";
     margin-inline: auto;
     position: relative;
   }
-  /* Adrian de Papá Noel asomando junto a la tabla (solo pantallas anchas) */
+  /* Papá Noel asomando junto a la tabla (solo pantallas anchas) */
   .adrian-lateral {
     position: absolute;
     right: -270px;
@@ -58,16 +58,6 @@ import Layout from "../layouts/Layout.astro";
     width: 250px;
     z-index: 0;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45px),
-      linear-gradient(270deg, transparent 0, #000 45px),
-      linear-gradient(180deg, transparent 0, #000 40px),
-      linear-gradient(0deg, transparent 0, #000 40px);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0, #000 45px),
-      linear-gradient(270deg, transparent 0, #000 45px),
-      linear-gradient(180deg, transparent 0, #000 40px),
-      linear-gradient(0deg, transparent 0, #000 40px);
-    mask-composite: intersect;
   }
   @media (max-width: 1280px) {
     .adrian-lateral {
