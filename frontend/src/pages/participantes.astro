@@ -38,8 +38,9 @@ import Layout from "../layouts/Layout.astro";
   </div>
   <p id="aviso" class="aviso" role="alert"></p>
   </div>
-  <!-- Papá Noel al costado de la tabla (fuera de la columna) -->
-  <img src="/img/papa-noel-lateral.png?v=1" alt="" class="adrian-lateral" aria-hidden="true" />
+  <!-- Papá Noel a ambos costados de la tabla -->
+  <img src="/img/papa-noel-lateral.png?v=1" alt="" class="adrian-lateral der" aria-hidden="true" />
+  <img src="/img/papa-noel-lateral.png?v=1" alt="" class="adrian-lateral izq" aria-hidden="true" />
   </div>
 </Layout>
 
@@ -53,22 +54,28 @@ import Layout from "../layouts/Layout.astro";
     margin-inline: auto;
     position: relative;
   }
-  /* Papá Noel al costado de la tabla (solo pantallas anchas) */
+  /* Papá Noel a ambos costados de la tabla (solo pantallas anchas) */
   .adrian-lateral {
     position: absolute;
-    right: -300px;
     top: 45%;
     width: 310px;
     pointer-events: none;
+  }
+  .adrian-lateral.der {
+    right: -300px;
+  }
+  .adrian-lateral.izq {
+    left: -300px;
+    transform: scaleX(-1); /* espejado, mirando hacia la tabla */
   }
   @media (max-width: 1400px) {
     .adrian-lateral {
       display: none;
     }
   }
-  /* Móvil: centrada y de fondo, detrás del contenido */
+  /* Móvil: solo el derecho, centrado y de fondo, detrás del contenido */
   @media (max-width: 860px) {
-    .adrian-lateral {
+    .adrian-lateral.der {
       display: block;
       position: fixed;
       inset: 0;
@@ -77,6 +84,9 @@ import Layout from "../layouts/Layout.astro";
       height: auto;
       opacity: 0.14;
       z-index: 0;
+    }
+    .adrian-lateral.izq {
+      display: none;
     }
     .contenedor-participantes {
       position: relative;
