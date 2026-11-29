@@ -37,14 +37,17 @@ import Layout from "../layouts/Layout.astro";
       <label for="precio">Precio de referencia (opcional)</label>
       <input id="precio" maxlength="50" placeholder="Ej.: S/ 45" />
 
-      <label for="imagen">URL de imagen (opcional)</label>
-      <input id="imagen" type="url" placeholder="Pega el enlace de una imagen..." />
-      <img id="preview-imagen" class="preview-img oculto" alt="Vista previa del regalo" />
-      <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; margin-top:0.4rem;">
-        <button type="button" id="btn-subir" class="btn fantasma">📷 Subir imagen de mi dispositivo</button>
-        <input id="archivo-imagen" type="file" accept="image/*" class="oculto" />
-        <span style="font-size:0.85rem; color:var(--gris);">máx. 50 MB</span>
+      <label>Imagen (opcional)</label>
+      <div class="zona-imagen">
+        <img id="preview-imagen" class="preview-img oculto" alt="Vista previa del regalo" />
+        <div class="acciones-imagen">
+          <button type="button" id="btn-subir" class="btn fantasma">📷 Subir de mi dispositivo</button>
+          <button type="button" id="btn-enlace" class="btn fantasma">🔗 Usar un enlace</button>
+          <span style="font-size:0.8rem; color:var(--gris);">máx. 50 MB</span>
+        </div>
       </div>
+      <input id="imagen" type="text" class="oculto" placeholder="https://enlace-de-la-imagen.com" />
+      <input id="archivo-imagen" type="file" accept="image/*" class="oculto" />
 
       <label for="notas">Detalles (opcional)</label>
       <textarea id="notas" rows="2" placeholder="Talla, color, marca, dónde conseguirlo..."></textarea>
@@ -63,9 +66,24 @@ import Layout from "../layouts/Layout.astro";
     height: 110px;
     object-fit: cover;
     border-radius: 12px;
-    margin-top: 0.6rem;
     border: 1px solid var(--borde);
     background: #fffdf9;
+  }
+  .zona-imagen {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .acciones-imagen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .acciones-imagen .btn {
+    font-size: 0.85rem;
+    padding: 0.45rem 1rem;
   }
 </style>
 
@@ -271,6 +289,13 @@ import Layout from "../layouts/Layout.astro";
     prev.src = url;
   }
   $("imagen").addEventListener("input", actualizarPreview);
+
+  // El campo de enlace solo aparece si se pide
+  $("btn-enlace").addEventListener("click", () => {
+    const campo = $("imagen");
+    campo.classList.toggle("oculto");
+    if (!campo.classList.contains("oculto")) campo.focus();
+  });
 
   // ---------- Subida de imagen del dispositivo ----------
   const LIMITE_BYTES = 50 * 1024 * 1024; // 50 MB
