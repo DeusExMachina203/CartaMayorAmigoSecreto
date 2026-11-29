@@ -36,8 +36,10 @@ import Layout from "../layouts/Layout.astro";
       <tbody id="tabla-body"></tbody>
     </table>
   </div>
-  <img src="/img/papa-noel-lateral.png?v=1" alt="" class="adrian-lateral" aria-hidden="true" />
   <p id="aviso" class="aviso" role="alert"></p>
+  </div>
+  <!-- Papá Noel al costado de la tabla (fuera de la columna) -->
+  <img src="/img/papa-noel-lateral.png?v=1" alt="" class="adrian-lateral" aria-hidden="true" />
   </div>
 </Layout>
 
@@ -46,22 +48,25 @@ import Layout from "../layouts/Layout.astro";
      is:global: las filas se crean dinámicamente con JS y los estilos
      scoped de Astro no alcanzan a alcanzarlos. */
   .contenedor-participantes {
-    max-width: 640px;
+    max-width: 1250px;
     margin-inline: auto;
-    position: relative;
+    display: flex;
+    gap: 5rem;
+    align-items: flex-start;
+    justify-content: center;
   }
-  /* Papá Noel asomando junto a la tabla (solo pantallas anchas) */
+  /* Papá Noel junto a la tabla: más grande y separado, todo el grupo centrado */
   .adrian-lateral {
-    position: absolute;
-    right: -270px;
-    bottom: 0;
-    width: 250px;
-    z-index: 0;
-    pointer-events: none;
+    width: 420px;
+    flex-shrink: 0;
+    margin-top: 170px;
   }
-  @media (max-width: 1280px) {
-    .adrian-lateral {
+  @media (max-width: 1500px) {
+    .arbol-lateral {
       display: none;
+    }
+    .contenedor-participantes {
+      max-width: 640px;
     }
   }
   .tabla {
