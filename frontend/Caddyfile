@@ -33,3 +33,37 @@ cartamayor.ernestodeloayza.com {
 		output file /data/caddy.log
 	}
 }
+
+# Segundo dominio (misma app). El registro lo crea el dueño de la cuenta
+# de Cloudflare de empresajaj.lol, idealmente como "DNS only".
+cartamayor.empresajaj.lol {
+	root * /srv/frontend
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /health {
+		reverse_proxy backend:8000
+	}
+	handle /v1/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+
+	encode zstd gzip
+	@static path /img/* /_astro/*
+	header Cache-Control "public, max-age=604800"
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+	}
+
+	log {
+		output file /data/caddy.log
+	}
+}
