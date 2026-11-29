@@ -22,7 +22,7 @@ cartamayor.ernestodeloayza.com {
 	# Compresión y caché de assets
 	encode zstd gzip
 	@static path /img/* /_astro/*
-	header Cache-Control "public, max-age=604800"
+	header @static Cache-Control "public, max-age=604800"
 
 	# El HTML nunca se cachea: el menú refleja la sesión real
 	@html path / /participantes /participantes/* /mi-lista /mi-lista/* /mi-amigo /mi-amigo/* /ingresar /ingresar/* /admin /admin/*
@@ -60,7 +60,7 @@ cartamayor.empresajaj.lol {
 
 	encode zstd gzip
 	@static path /img/* /_astro/*
-	header Cache-Control "public, max-age=604800"
+	header @static Cache-Control "public, max-age=604800"
 
 	header {
 		Strict-Transport-Security "max-age=31536000"
