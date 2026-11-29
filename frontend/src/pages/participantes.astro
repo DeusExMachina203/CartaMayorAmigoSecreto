@@ -31,6 +31,7 @@ import Layout from "../layouts/Layout.astro";
           <th>Participante</th>
           <th>Lista de deseos</th>
           <th>Sorteo de nombre</th>
+          <th>Su lista</th>
         </tr>
       </thead>
       <tbody id="tabla-body"></tbody>
@@ -164,6 +165,7 @@ import Layout from "../layouts/Layout.astro";
         <td><strong>${p.name}</strong></td>
         <td title="${p.confirmed ? "Ya tiene regalos en su lista" : "Aún no pone nada en su lista"}">${p.confirmed ? "✅" : "⏳"}</td>
         <td title="${p.revelado ? "Ya sorteó su amigo secreto" : "Aún no hace su sorteo"}">${p.revelado ? "✅" : "⏳"}</td>
+        <td><a href="/lista?id=${p.id}" class="enlace-tienda">Ver lista</a></td>
       `;
       cuerpo.append(fila);
     }

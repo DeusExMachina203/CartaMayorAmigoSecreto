@@ -2,13 +2,14 @@
 
 import secrets
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models import Assignment, Player, Setting
-from ..schemas import ParticipantOut, SettingsOut
+from ..schemas import ParticipantOut, ReceiverOut, SettingsOut, WishlistItemOut
+from ..security import get_current_player
 
 router = APIRouter(prefix="/api/participantes", tags=["participants"])
 
@@ -65,6 +66,22 @@ def armar_config(db: Session, s: Setting) -> SettingsOut:
         revelados=revelados,
         total=total,
         sorteo_habilitado=s.sorteo_habilitado,
+    )
+
+
+@router.get("/{player_id}/lista", response_model=ReceiverOut)
+def lista_de_participante(
+    player_id: int,
+    db: Session = Depends(get_db),
+    jugador: Player = Depends(get_current_player),
+):
+    """La lista de deseos de cualquier participante (requiere sesión iniciada)."""
+    p = db.get(Player, player_id)
+    if not p:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Participante no encontrado")
+    return ReceiverOut(
+        name=p.name,
+        wishlist=[WishlistItemOut.model_validate(i) for i in p.wishlist],
     )
 
 
