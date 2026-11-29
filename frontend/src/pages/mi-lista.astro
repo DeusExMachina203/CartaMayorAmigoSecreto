@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout titulo="Mi lista de deseos">
+  <div class="contenedor-ajustado">
   <p class="paso">Tu lista de deseos</p>
   <h1 style="margin-top:0.2rem;">Mi lista 📝</h1>
   <p id="saludo" style="color:var(--gris); margin-top:0;"></p>
@@ -64,6 +65,7 @@ import Layout from "../layouts/Layout.astro";
       </div>
     </form>
   </section>
+  </div>
 </Layout>
 
 <style>
@@ -127,6 +129,11 @@ import Layout from "../layouts/Layout.astro";
   }
   .cerrar-lightbox:active {
     transform: scale(0.94);
+  }
+  /* Contenedor angosto y centrado, como las demás páginas */
+  .contenedor-ajustado {
+    max-width: 640px;
+    margin-inline: auto;
   }
 </style>
 
