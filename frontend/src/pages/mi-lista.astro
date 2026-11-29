@@ -236,6 +236,16 @@ import Layout from "../layouts/Layout.astro";
     img.alt = item.name;
     img.style.cssText =
       "width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--crema);flex-shrink:0;";
+    if (item.image_url) {
+      img.src = item.image_url;
+    } else {
+      // Sin imagen: mostrar el placeholder 🎁 (no el texto alternativo roto)
+      img.src =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86"><rect width="86" height="86" rx="10" fill="#f3e9d8"/><text x="43" y="55" font-size="36" text-anchor="middle">🎁</text></svg>`
+        );
+    }
     img.onerror = () => {
       img.src =
         "data:image/svg+xml," +
