@@ -39,8 +39,10 @@ import Layout from "../layouts/Layout.astro";
   </div>
 </Layout>
 
-<style>
-  /* Contenedores más angostos y centrados: se ve más ordenado */
+<style is:global>
+  /* Contenedores más angostos y centrados: se ve más ordenado.
+     is:global: las filas se crean dinámicamente con JS y los estilos
+     scoped de Astro no alcanzan a alcanzarlos. */
   .contenedor-participantes {
     max-width: 640px;
     margin-inline: auto;
