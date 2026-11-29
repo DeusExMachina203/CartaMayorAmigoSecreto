@@ -67,6 +67,13 @@ import Layout from "../layouts/Layout.astro";
   .tabla tr:last-child td {
     border-bottom: none;
   }
+  /* emojis centrados en sus columnas (encabezados también) */
+  .tabla th:nth-child(2),
+  .tabla td:nth-child(2),
+  .tabla th:nth-child(3),
+  .tabla td:nth-child(3) {
+    text-align: center;
+  }
 </style>
 
 <script>
