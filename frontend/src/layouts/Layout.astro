@@ -290,11 +290,42 @@ const enlaces = [
         overflow-wrap: break-word;
       }
       .modal-enlace {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 0.9rem;
+        background: var(--verde);
+        color: #fff;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.8rem 1rem;
+        border-radius: 999px;
+        text-decoration: none;
+        min-height: 44px; /* objetivo táctil cómodo en móvil */
+        transition: background 0.15s, transform 0.1s;
+      }
+      .modal-enlace:hover {
+        background: var(--verde-oscuro);
+      }
+      .modal-enlace:active {
+        transform: scale(0.97);
+      }
+      /* Enlace compacto en las tarjetas (también táctil) */
+      .enlace-tienda {
         display: inline-block;
-        margin-top: 0.7rem;
+        background: rgb(77 110 75 / 0.12);
+        color: var(--verde-oscuro);
+        border-radius: 999px;
+        padding: 0.5rem 1rem;
         font-size: 0.9rem;
-        color: var(--rojo);
         font-weight: 500;
+        text-decoration: none;
+        min-height: 24px;
+        transition: background 0.15s;
+      }
+      .enlace-tienda:hover {
+        background: rgb(77 110 75 / 0.25);
       }
       @media (max-width: 560px) {
         .modal-cuerpo {
