@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout titulo="Mi amigo secreto">
+  <div class="contenedor-ajustado">
   <p class="paso">Solo para tus ojos 🤫</p>
   <h1 style="margin-top:0.2rem;">Tu amigo secreto</h1>
 
@@ -61,8 +62,9 @@ import Layout from "../layouts/Layout.astro";
   </div>
 
   <p id="aviso" class="aviso" role="alert"></p>
+  </div>
 
-  <!-- Visor ampliado de imágenes -->
+  <!-- Visor ampliado de imágenes (fuera del contenedor: cubre toda la pantalla) -->
   <div id="lightbox" class="lightbox oculto">
     <button id="cerrar-lightbox" class="cerrar-lightbox" type="button" aria-label="Cerrar">✕</button>
     <img id="lightbox-img" alt="Imagen ampliada del regalo" />
@@ -72,6 +74,11 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style is:global>
+  /* Contenedor angosto y centrado, como la página de participantes */
+  .contenedor-ajustado {
+    max-width: 640px;
+    margin-inline: auto;
+  }
   /* La ruleta crece con un rebote al aparecer.
      is:global: las casillas se crean dinámicamente con JS y los estilos
      scoped de Astro no alcanzarían a alcanzarlas. */
