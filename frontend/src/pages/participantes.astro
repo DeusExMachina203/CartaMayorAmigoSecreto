@@ -107,8 +107,8 @@ import Layout from "../layouts/Layout.astro";
       const fila = document.createElement("tr");
       fila.innerHTML = `
         <td><strong>${p.name}</strong></td>
-        <td>${p.confirmed ? "lista lista ✅" : "sin lista 🕐"}</td>
-        <td>${p.revelado ? "ya sorteó 🎲" : "por sortear ⏳"}</td>
+        <td title="${p.confirmed ? "Ya tiene regalos en su lista" : "Aún no pone nada en su lista"}">${p.confirmed ? "✅" : "⏳"}</td>
+        <td title="${p.revelado ? "Ya sorteó su amigo secreto" : "Aún no hace su sorteo"}">${p.revelado ? "✅" : "⏳"}</td>
       `;
       cuerpo.append(fila);
     }
