@@ -24,7 +24,7 @@ import Layout from "../layouts/Layout.astro";
   </section>
 
   <h2>¿Quién viene?</h2>
-  <div class="tarjeta" style="padding:0.4rem 0.9rem;">
+  <div id="tarjeta-tabla" class="tarjeta" style="padding:0.4rem 0.9rem;">
     <table class="tabla">
       <thead>
         <tr>
@@ -168,7 +168,10 @@ import Layout from "../layouts/Layout.astro";
       cuerpo.append(fila);
     }
     if (!participantes.length) {
-      lista.textContent = "Aún no hay participantes registrados.";
+      // Aún no hay nadie registrado: mensaje amistoso y sin tabla vacía
+      $("aviso").textContent = "Apúrate y regístrate p, que aún no hay gente";
+      $("aviso").className = "aviso ok";
+      $("tarjeta-tabla").style.display = "none";
     }
   } catch (err) {
     $("aviso").textContent = `No se pudo cargar: ${err.message}`;
