@@ -47,26 +47,40 @@ import Layout from "../layouts/Layout.astro";
   /* Contenedores más angostos y centrados: se ve más ordenado.
      is:global: las filas se crean dinámicamente con JS y los estilos
      scoped de Astro no alcanzan a alcanzarlos. */
+  /* Tabla siempre centrada en la página */
   .contenedor-participantes {
-    max-width: 1250px;
+    max-width: 640px;
     margin-inline: auto;
-    display: flex;
-    gap: 5rem;
-    align-items: flex-start;
-    justify-content: center;
+    position: relative;
   }
-  /* Papá Noel junto a la tabla: más grande y separado, todo el grupo centrado */
+  /* Papá Noel al costado de la tabla (solo pantallas anchas) */
   .adrian-lateral {
-    width: 420px;
-    flex-shrink: 0;
-    margin-top: 170px;
+    position: absolute;
+    right: -300px;
+    top: 45%;
+    width: 310px;
+    pointer-events: none;
   }
-  @media (max-width: 1500px) {
-    .arbol-lateral {
+  @media (max-width: 1400px) {
+    .adrian-lateral {
       display: none;
     }
+  }
+  /* Móvil: centrada y de fondo, detrás del contenido */
+  @media (max-width: 860px) {
+    .adrian-lateral {
+      display: block;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(85vw, 400px);
+      height: auto;
+      opacity: 0.14;
+      z-index: 0;
+    }
     .contenedor-participantes {
-      max-width: 640px;
+      position: relative;
+      z-index: 1;
     }
   }
   .tabla {
