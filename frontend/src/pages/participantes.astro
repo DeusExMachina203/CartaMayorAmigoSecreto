@@ -107,8 +107,8 @@ import Layout from "../layouts/Layout.astro";
       const fila = document.createElement("tr");
       fila.innerHTML = `
         <td><strong>${p.name}</strong></td>
-        <td>${p.confirmed ? "✅ lista lista" : "🕐 sin lista"}</td>
-        <td>${p.revelado ? "🎲 ya sorteó" : "⏳ por sortear"}</td>
+        <td>${p.confirmed ? "lista lista ✅" : "sin lista 🕐"}</td>
+        <td>${p.revelado ? "ya sorteó 🎲" : "por sortear ⏳"}</td>
       `;
       cuerpo.append(fila);
     }
