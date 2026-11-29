@@ -12,6 +12,7 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
+    env_file: ./backend/.env
     volumes:
       - caddy-data:/data
     ports:
