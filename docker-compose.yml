@@ -12,6 +12,8 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
+    volumes:
+      - caddy-data:/data
     ports:
       - "80:80"
       - "443:443"
@@ -21,3 +23,4 @@ services:
 
 volumes:
   datos-backend:
+  caddy-data:
