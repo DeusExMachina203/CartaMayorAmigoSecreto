@@ -8,6 +8,12 @@ import Layout from "../layouts/Layout.astro";
   <p id="saludo" style="color:var(--gris); margin-top:0;"></p>
   <p id="aviso" class="aviso" role="alert"></p>
 
+  <!-- Visor ampliado de imágenes -->
+  <div id="lightbox" class="lightbox oculto">
+    <button id="cerrar-lightbox" class="cerrar-lightbox" type="button" aria-label="Cerrar">✕</button>
+    <img id="lightbox-img" alt="Imagen ampliada del regalo" />
+  </div>
+
   <div id="contenedor-lista">
     <div id="items" style="display:grid; gap:0.9rem;"></div>
     <p id="vacio" style="color:var(--gris);">
@@ -85,6 +91,43 @@ import Layout from "../layouts/Layout.astro";
     font-size: 0.85rem;
     padding: 0.45rem 1rem;
   }
+  /* Visor ampliado de imágenes */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgb(20 18 15 / 0.88);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 84vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+  }
+  .cerrar-lightbox {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    color: #fff;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .cerrar-lightbox:hover {
+    background: rgb(255 255 255 / 0.28);
+  }
+  .cerrar-lightbox:active {
+    transform: scale(0.94);
+  }
 </style>
 
 <script>
@@ -126,10 +169,9 @@ import Layout from "../layouts/Layout.astro";
     art.style.alignItems = "flex-start";
 
     const img = document.createElement("img");
-    img.src = item.image_url || "/favicon-placeholder.svg";
     img.alt = item.name;
     img.style.cssText =
-      "width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--crema);flex-shrink:0;";
+      "width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--crema);flex-shrink:0;cursor:zoom-in;";
     img.onerror = () => {
       img.src =
         "data:image/svg+xml," +
@@ -137,6 +179,7 @@ import Layout from "../layouts/Layout.astro";
           `<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86"><rect width="86" height="86" rx="10" fill="#f3e9d8"/><text x="43" y="55" font-size="36" text-anchor="middle">🎁</text></svg>`
         );
     };
+    img.addEventListener("click", () => abrirLightbox(img.src));
 
     const cuerpo = document.createElement("div");
     cuerpo.style.flex = "1";
@@ -274,6 +317,21 @@ import Layout from "../layouts/Layout.astro";
     aviso.className = "aviso";
   }
   $("btn-cancelar").addEventListener("click", cancelarEdicion);
+
+  // ---------- Visor ampliado (lightbox) ----------
+  function abrirLightbox(src) {
+    if (!src || src.startsWith("data:")) return; // el placeholder 🎁 no se amplía
+    $("lightbox-img").src = src;
+    $("lightbox").classList.remove("oculto");
+  }
+  function cerrarLightbox() {
+    $("lightbox").classList.add("oculto");
+    $("lightbox-img").removeAttribute("src");
+  }
+  $("cerrar-lightbox")?.addEventListener("click", cerrarLightbox);
+  $("lightbox")?.addEventListener("click", (e) => {
+    if (e.target === $("lightbox")) cerrarLightbox();
+  });
 
   // ---------- Vista previa de la imagen ----------
   function actualizarPreview() {
