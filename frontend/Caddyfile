@@ -78,3 +78,30 @@ cartamayor.empresajaj.lol {
 		output file /data/caddy.log
 	}
 }
+
+# Variante HTTP del sitio principal: la atiende cuando el tráfico llega por
+# el túnel de Cloudflare (el TLS lo maneja el borde de CF). Convive con la
+# variante HTTPS (DNS directo actual) sin redirecciones ni cortes.
+http://cartamayor.ernestodeloayza.com {
+	root * /srv/frontend
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /health {
+		reverse_proxy backend:8000
+	}
+	handle /v1/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+
+	encode zstd gzip
+	@static path /img/* /_astro/*
+	header @static Cache-Control "public, max-age=604800"
+	# Sin HSTS aquí: el origen es HTTP y HSTS forzaría https en los navegadores
+}
